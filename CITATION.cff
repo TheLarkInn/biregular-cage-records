@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Improved Upper Bounds and Verified Certificates for 37 Bi-Regular Cages (arXiv:2508.05562v2 & Ars Mathematica Contemporanea 2026 / arXiv:2411.17351v2)"
+message: "If you use these bi-regular graph constructions, verifiers, or Lean 4 certificates, please cite this dataset."
+type: dataset
+authors:
+  - family-names: Larkin
+    given-names: Sean
+date-released: "2026-12-26"
+license: CC0-1.0
+repository-code: "https://github.com/TheLarkInn/biregular-cage-records"

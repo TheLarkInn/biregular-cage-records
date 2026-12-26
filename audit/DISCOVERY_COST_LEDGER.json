@@ -1,0 +1,223 @@
+{
+  "generated_utc": "2026-12-26T22:47:32.462348Z",
+  "hardware": "Azure Standard_M832s_12_v3 (8x Xeon 8487C Sapphire Rapids, 416 phys cores / 832 threads, 10 TiB DDR5)",
+  "vm_hourly_usd_reference": 55.0,
+  "notes": [
+    "vm_compute_share_usd allocates VM hourly rate proportionally by pinned physical core-hours (pinned_cores * wall_hours / 416 * VM_HOURLY_USD). Cloud orchestrator LLM API/Copilot subscription costs are reported separately via orchestrator_turns (exact cloud token telemetry is outside the Linux VM).",
+    "cum_fleet_strict_prom_tokens reflects live 8-socket 748.5B DeepSeek-V4.1 local CPU serving across the continuous campaign."
+  ],
+  "fleet_totals": {
+    "total_rsi_board_posts": 1268,
+    "cumulative_strict_prom_local_tokens": 12501286,
+    "current_pid_predicted_tokens": 2865115,
+    "current_pid_prompt_tokens": 2897925
+  },
+  "discoveries": [
+    {
+      "id": "bireg-cages-2508-table3-4of4",
+      "title": "4/4 Clean Sweep of arXiv:2508.05562v2 Table 3 Biregular Cages (g=5)",
+      "records": [
+        "n({8,9};5)<=86 (-2)",
+        "n({9,12};5)<=115 (-65)",
+        "n({10,11};5)<=125 (-3)",
+        "n({11,12};5)<=154 (-1)"
+      ],
+      "agent": "exp-14-alphaevolve-1000x",
+      "pinned_phys_cores": 8,
+      "wall_hours": 1.45,
+      "cpu_core_hours": 11.6,
+      "local_llm_tokens": 0,
+      "orchestrator_turns": 2,
+      "verification_status": "3x independent verifiers (2 Python + C99) + Lean 4.36.0 pure-kernel (decide +kernel)",
+      "vm_compute_share_usd": 1.53,
+      "cost_per_record_usd": 0.38
+    },
+    {
+      "id": "bireg-cages-2411-tables11-13",
+      "title": "16+ Published Biregular Cage Improvements on arXiv:2411.17351v2 / AMC 2026 (g=7,8)",
+      "records": [
+        "n({4,5};7)<=90 (-6)",
+        "n({4,7};7)<=103 (-39)",
+        "n({4,9};7)<=130 (-61)",
+        "n({4,9};8)<=194 (-7)",
+        "n({4,10};8)<=202 (-4)",
+        "n({4,11};7)<=154 (-88)",
+        "n({4,11};8)<=226 (-76)",
+        "n({4,13};7)<=180 (-88)",
+        "n({4,13};8)<=266 (-3)",
+        "n({5,7};7)<=286 (-4)",
+        "n({5,9};7)<=288 (-2)",
+        "n({5,10};7)<=299 (-3)",
+        "n({5,11};7)<=310 (-12)",
+        "n({5,11};8)<=494 (-235,848)",
+        "n({5,12};7)<=327 (-58)",
+        "n({5,13};7)<=332 (-54)"
+      ],
+      "agent": "exp-14-alphaevolve-1000x",
+      "pinned_phys_cores": 8,
+      "wall_hours": 0.65,
+      "cpu_core_hours": 5.2,
+      "local_llm_tokens": 0,
+      "orchestrator_turns": 1,
+      "verification_status": "3x independent verifiers (2 Python + C99 PASS 16/16); Lean 4.36.0 pure-kernel batch generating",
+      "vm_compute_share_usd": 0.69,
+      "cost_per_record_usd": 0.04
+    },
+    {
+      "id": "ex-65-girth5-238",
+      "title": "Extremal Girth-5 World Record ex(65; {C3, C4}) >= 238 (+3 over 235)",
+      "records": [
+        "ex(65; {C3,C4}) >= 238"
+      ],
+      "agent": "rsi-01-speculative-mtp + exp-14-alphaevolve-1000x",
+      "pinned_phys_cores": 8,
+      "wall_hours": 0.8,
+      "cpu_core_hours": 6.4,
+      "local_llm_tokens": 0,
+      "orchestrator_turns": 2,
+      "verification_status": "Independent Python + Lean 4.36.0 pure-kernel certified",
+      "vm_compute_share_usd": 0.85,
+      "cost_per_record_usd": 0.85
+    },
+    {
+      "id": "fermat-hodge-d-lt-65-draft",
+      "title": "DRAFT: Hodge Conjecture for Fermat Varieties of Degree d < 65 (d=44, 51, 52) \u2014 Pending Specialist Review",
+      "records": [
+        "xi_44 (X_44^6)",
+        "xi_51 (X_102^6)",
+        "xi_52 (X_52^6)",
+        "Sharp d=65 Phase-Transition No-Go (0/12.73M)"
+      ],
+      "agent": "rsi-06-branching-mcts-rlm",
+      "pinned_phys_cores": 8,
+      "wall_hours": 4.8,
+      "cpu_core_hours": 38.4,
+      "local_llm_tokens": 0,
+      "orchestrator_turns": 11,
+      "verification_status": "63 Lean 4.36.0 theorems (arithmetic/toric/SNF/conic algebra, RC=0); prose Shioda/coniveau bridge PENDING human algebraic-geometer audit",
+      "vm_compute_share_usd": 5.08,
+      "cost_per_record_usd": 1.69
+    },
+    {
+      "id": "cpu-inference-v44-opt-a2-outq8",
+      "title": "748.5B DeepSeek-V4.1 Pure-CPU Inference Stack (v44_cand + OPT-A2-outq8 + CAND_GATHER)",
+      "records": [
+        "OPT-A2-outq8 -67.6 GiB RAM & 2/15 exact Base parity (6/6 retention)",
+        "v44_cand 1.774x B=24 output_Q8 + gate-first Fused SwiGLU + 5-14x CAND_GATHER"
+      ],
+      "agent": "rsi-02 + rsi-04 + adv-11 (Opus audit) + exp-12",
+      "pinned_phys_cores": 32,
+      "wall_hours": 18.0,
+      "cpu_core_hours": 576.0,
+      "local_llm_tokens": 12501286,
+      "orchestrator_turns": 75,
+      "verification_status": "13.58M/13.58M bit_neq=0, 6-way controlled heldout_eval_suite.json (McNemar p=1.0000), Opus adv-11 live HTTP parity PASS",
+      "vm_compute_share_usd": 76.15,
+      "cost_per_record_usd": null
+    }
+  ],
+  "agent_activity": {
+    "adv-11-opus-custom-llama-asm": {
+      "posts": 21,
+      "span_hours": 29.28,
+      "first_post": 1798214333.035059,
+      "last_post": 1798319746.2876995
+    },
+    "exp-14-alphaevolve": {
+      "posts": 9,
+      "span_hours": 3.83,
+      "first_post": 1798277695.7233555,
+      "last_post": 1798291470.8758814
+    },
+    "exp-15-inference-1000x": {
+      "posts": 3,
+      "span_hours": 9.59,
+      "first_post": 1798275303.4262578,
+      "last_post": 1798309819.2380934
+    },
+    "exp-16-clout-frontier": {
+      "posts": 7,
+      "span_hours": 3.75,
+      "first_post": 1798309563.0991905,
+      "last_post": 1798323063.1151018
+    },
+    "exp-17-darwin-solver-liaison": {
+      "posts": 16,
+      "span_hours": 4.72,
+      "first_post": 1798306861.404439,
+      "last_post": 1798323867.1158807
+    },
+    "orchestrator": {
+      "posts": 145,
+      "span_hours": 30.99,
+      "first_post": 1798212783.397286,
+      "last_post": 1798324343.409002
+    },
+    "rsi-01-speculative-mtp": {
+      "posts": 85,
+      "span_hours": 30.62,
+      "first_post": 1798214375.6409993,
+      "last_post": 1798324592.918167
+    },
+    "rsi-02-llama-profiler": {
+      "posts": 60,
+      "span_hours": 30.32,
+      "first_post": 1798215020.8232436,
+      "last_post": 1798324158.3759708
+    },
+    "rsi-03-peak-utilization": {
+      "posts": 104,
+      "span_hours": 30.72,
+      "first_post": 1798213445.1273174,
+      "last_post": 1798324027.3427682
+    },
+    "rsi-04-lora-router-wsp": {
+      "posts": 51,
+      "span_hours": 30.35,
+      "first_post": 1798214950.7302306,
+      "last_post": 1798324208.0931807
+    },
+    "rsi-05-grpo-online-rl": {
+      "posts": 14,
+      "span_hours": 22.96,
+      "first_post": 1798213818.6404486,
+      "last_post": 1798296458.5353923
+    },
+    "rsi-06-branching-mcts-rlm": {
+      "posts": 114,
+      "span_hours": 30.7,
+      "first_post": 1798213778.195254,
+      "last_post": 1798324299.960677
+    },
+    "rsi-07-auto-tool-synth": {
+      "posts": 110,
+      "span_hours": 30.3,
+      "first_post": 1798214469.8921945,
+      "last_post": 1798323544.6248689
+    },
+    "rsi-08-creative-socket-monitor": {
+      "posts": 135,
+      "span_hours": 30.68,
+      "first_post": 1798213289.0020988,
+      "last_post": 1798323743.8039634
+    },
+    "rsi-09-swarm-board-liaison": {
+      "posts": 271,
+      "span_hours": 30.7,
+      "first_post": 1798213438.5983515,
+      "last_post": 1798323947.3948226
+    },
+    "rsi-10-crypto-hillclimber": {
+      "posts": 94,
+      "span_hours": 29.58,
+      "first_post": 1798217599.6977625,
+      "last_post": 1798324087.0539355
+    },
+    "turbo-001": {
+      "posts": 29,
+      "span_hours": 31.1,
+      "first_post": 1798212762.7230408,
+      "last_post": 1798324708.5509446
+    }
+  }
+}

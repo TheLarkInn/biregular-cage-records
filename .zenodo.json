@@ -1,0 +1,7 @@
+{
+  "title": "Improved Upper Bounds and Verified Certificates for 37 Bi-Regular Cages (arXiv:2508.05562v2 & AMC 2026 / arXiv:2411.17351v2)",
+  "upload_type": "dataset",
+  "license": "cc-zero",
+  "creators": [{"name": "Larkin, Sean"}],
+  "keywords": ["bi-regular cages", "biregular graphs", "girth", "extremal graph theory", "Lean 4", "graph6"]
+}
