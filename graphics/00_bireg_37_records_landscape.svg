@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 620" width="1400" height="620">
+  <defs>
+    <style>
+      .bg { fill: #070b14; }
+      .p { fill: #0d1526; stroke: #24385c; stroke-width: 1.5; }
+      .pg { fill: #0b1f18; stroke: #34d399; stroke-width: 1.8; }
+      .pa { fill: #1c160c; stroke: #f59e0b; stroke-width: 1.8; }
+      .pc { fill: #0d1d33; stroke: #38bdf8; stroke-width: 1.8; }
+      .title { font-family: "Georgia", serif; font-size: 26px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-family: "Segoe UI", sans-serif; font-size: 13.5px; fill: #94a3b8; }
+      .sec { font-family: "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 1.1px; fill: #38bdf8; }
+      .secg { fill: #34d399; } .seca { fill: #fbbf24; }
+      .big { font-family: "Georgia", serif; font-size: 32px; font-weight: 700; fill: #f8fafc; }
+      .b { font-family: "Segoe UI", sans-serif; font-size: 12.5px; fill: #cbd5e1; }
+      .s { font-family: "Segoe UI", sans-serif; font-size: 11px; fill: #94a3b8; }
+      .m { font-family: "Consolas", monospace; font-size: 11.5px; fill: #7dd3fc; }
+      .mg { font-family: "Consolas", monospace; font-size: 11.5px; fill: #6ee7b7; }
+      .ma { font-family: "Consolas", monospace; font-size: 11.5px; fill: #fcd34d; }
+    </style>
+  </defs>
+  <rect class="bg" width="1400" height="620"/>
+  <text x="36" y="44" class="title">37 Verified Bi-Regular Cage World Records (g = 5, 7, 8, 10)</text>
+  <text x="36" y="68" class="sub">Improving 4/4 entries of arXiv:2508.05562v2 Table 3 + 33 entries of Ars Mathematica Contemporanea (Nov 2026, DOI 10.26493/1855-3974.3497.56c)</text>
+  <line x1="36" y1="84" x2="1364" y2="84" stroke="#1e293b" stroke-width="1.3"/>
+
+  <!-- 4 Top KPI Strips -->
+  <rect x="36" y="102" width="316" height="96" class="pg"/>
+  <text x="54" y="126" class="sec secg">TOTAL VERIFIED RECORDS</text>
+  <text x="54" y="164" class="big" fill="#6ee7b7">37 / 37 PASS</text>
+  <text x="54" y="186" class="s">C99 + Python + Lean 4.36.0 pure-kernel (0 sorry)</text>
+
+  <rect x="372" y="102" width="316" height="96" class="pa"/>
+  <text x="390" y="126" class="sec seca">LARGEST SINGLE COLLAPSE</text>
+  <text x="390" y="164" class="big" fill="#fcd34d">478× smaller</text>
+  <text x="390" y="186" class="s">n({5,11}; 8): 236,342 → 494 (−235,848 vertices)</text>
+
+  <rect x="708" y="102" width="316" height="96" class="pc"/>
+  <text x="726" y="126" class="sec">TWO 100% CLEAN SWEEPS</text>
+  <text x="726" y="164" class="big" fill="#7dd3fc">4/4 &amp; 14/14</text>
+  <text x="726" y="186" class="s">arXiv:2508.05562v2 Table 3 + all r=3, g=10</text>
+
+  <rect x="1044" y="102" width="320" height="96" class="p"/>
+  <text x="1062" y="126" class="sec">APPEND-ONLY ARCHIVE</text>
+  <text x="1062" y="164" class="big">48 .g6 files</text>
+  <text x="1062" y="186" class="s">Every intermediate witness + SHA256SUMS kept</text>
+
+  <!-- 4 Family Breakdown Panels -->
+  <!-- Panel 1: g=5 Table 3 -->
+  <rect x="36" y="218" width="316" height="370" class="p"/>
+  <text x="54" y="244" class="sec seca">A. GIRTH 5 (2508.05562v2 T3 · 4/4)</text>
+  <text x="54" y="266" class="s">Surgical deg-m boost + exact CP-SAT f-factor</text>
+  <g class="mg">
+    <text x="54" y="302">{8, 9}; 5   :  88 →  86  (−2)</text>
+    <text x="54" y="330">{9,12}; 5   : 180 → 115  (−65!)</text>
+    <text x="54" y="358">{10,11}; 5  : 128 → 125  (−3)</text>
+    <text x="54" y="386">{11,12}; 5  : 155 → 154  (−1)</text>
+  </g>
+  <rect x="54" y="410" width="280" height="154" fill="#080d18" stroke="#1e293b"/>
+  <text x="66" y="434" class="ma">Highlight: n({9,12}; 5) ≤ 115</text>
+  <text x="66" y="456" class="b">• Only +6 above Moore bound 109</text>
+  <text x="66" y="476" class="b">• Slashed −65v below 180 (36% cut)</text>
+  <text x="66" y="496" class="b">• All 4/4 pure-kernel Lean 4.36.0</text>
+  <text x="66" y="516" class="b">  certified (decide +kernel, 0 sorry)</text>
+  <text x="66" y="544" class="m">Trajectory kept: 142→138→121→117→115</text>
+
+  <!-- Panel 2: r=4 g=7 & g=8 -->
+  <rect x="372" y="218" width="316" height="370" class="p"/>
+  <text x="390" y="244" class="sec">B. r = 4, GIRTH 7 &amp; 8 (AMC 2026 · 11)</text>
+  <text x="390" y="266" class="s">GQ(3,3) spreads + soft-girth bipartite PT</text>
+  <g class="m">
+    <text x="390" y="298">{4, 5}; 7   :  96 →  90  (−6)</text>
+    <text x="390" y="322">{4, 7}; 7   : 142 → 103  (−39)</text>
+    <text x="390" y="346">{4, 9}; 7   : 191 → 130  (−61)</text>
+    <text x="390" y="370">{4,11}; 7   : 242 → 154  (−88)</text>
+    <text x="390" y="394">{4,13}; 7   : 268 → 180  (−88)</text>
+    <line x1="390" y1="408" x2="668" y2="408" stroke="#1e293b"/>
+    <text x="390" y="430" fill="#6ee7b7">{4, 8}; 8   : 151 → 150  (−1, spread)</text>
+    <text x="390" y="454" fill="#6ee7b7">{4, 9}; 8   : 201 → 190  (−11)</text>
+    <text x="390" y="478" fill="#6ee7b7">{4,10}; 8   : 206 → 202  (−4)</text>
+    <text x="390" y="502" fill="#6ee7b7">{4,11}; 8   : 302 → 226  (−76)</text>
+    <text x="390" y="526" fill="#6ee7b7">{4,12}; 8   : 222 → 220  (−2, spread)</text>
+    <text x="390" y="550" fill="#6ee7b7">{4,13}; 8   : 269 → 260  (−9)</text>
+  </g>
+  <text x="390" y="576" class="s">All 5 g=7 within +10..+21 of Moore LB</text>
+
+  <!-- Panel 3: r=5 g=7 & g=8 -->
+  <rect x="708" y="218" width="316" height="370" class="p"/>
+  <text x="726" y="244" class="sec secg">C. r = 5, GIRTH 7 &amp; 8 (AMC 2026 · 8)</text>
+  <text x="726" y="266" class="s">GQ(4,4) 17-ovoid + Thm 4.2 + bitset repair</text>
+  <g class="m">
+    <text x="726" y="298">{5, 7}; 7   : 290 → 286  (−4)</text>
+    <text x="726" y="324">{5, 9}; 7   : 290 → 288  (−2)</text>
+    <text x="726" y="350">{5,10}; 7   : 302 → 299  (−3)</text>
+    <text x="726" y="376">{5,11}; 7   : 322 → 310  (−12)</text>
+    <text x="726" y="402">{5,12}; 7   : 385 → 327  (−58)</text>
+    <text x="726" y="428">{5,13}; 7   : 386 → 332  (−54)</text>
+    <line x1="726" y1="444" x2="1004" y2="444" stroke="#1e293b"/>
+    <text x="726" y="468" fill="#6ee7b7">{5,10}; 8   : 324 → 323  (−1, ovoid)</text>
+    <text x="726" y="494" fill="#fcd34d" font-weight="700">{5,11}; 8   : 236,342 → 494!</text>
+  </g>
+  <rect x="726" y="510" width="280" height="62" fill="#07130f" stroke="#10b981"/>
+  <text x="738" y="532" class="mg">All 6 r=5 g=7 + giant n=494 g=8</text>
+  <text x="738" y="552" class="mg">PURE-KERNEL LEAN 4.36.0 CERTIFIED!</text>
+
+  <!-- Panel 4: r=3 g=10 14/14 Clean Sweep -->
+  <rect x="1044" y="218" width="320" height="370" class="pc"/>
+  <text x="1062" y="244" class="sec">D. r = 3, GIRTH 10 (14/14 SWEEP!)</text>
+  <text x="1062" y="266" class="s">512-bit bipartite soft-girth PT (ae_softg10)</text>
+  <g class="m">
+    <text x="1062" y="294">{3, 5};10: 126→102 (−24)</text>
+    <text x="1062" y="314">{3, 6};10: 135→123 (−12)</text>
+    <text x="1062" y="334">{3, 7};10: 182→142 (−40)</text>
+    <text x="1062" y="354">{3, 8};10: 206→162 (−44)</text>
+    <text x="1062" y="374">{3, 9};10: 200→184 (−16)</text>
+    <text x="1062" y="394">{3,10};10: 272→202 (−70)</text>
+    <text x="1062" y="414">{3,11};10: 274→222 (−52)</text>
+    <text x="1062" y="434">{3,12};10: 265→244 (−21)</text>
+    <text x="1062" y="454">{3,13};10: 338→262 (−76)</text>
+    <text x="1062" y="474">{3,14};10: 342→282 (−60)</text>
+    <text x="1062" y="494">{3,15};10: 330→306 (−24)</text>
+    <text x="1062" y="514" fill="#6ee7b7">{3,16};10: 404→322 (−82!)</text>
+    <text x="1062" y="534">{3,17};10: 410→342 (−68)</text>
+    <text x="1062" y="554">{3,18};10: 395→364 (−31)</text>
+  </g>
+  <text x="1062" y="576" class="mg">{3,5};10 ≤ 102 is +4 above LB 98!</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <defs>
+    <style>
+      .bg { fill: #070b14; }
+      .box { fill: #0d1526; stroke: #274066; stroke-width: 1.6; }
+      .box-a { fill: #1c160c; stroke: #f59e0b; stroke-width: 1.8; }
+      .box-g { fill: #0b1f18; stroke: #34d399; stroke-width: 2; }
+      .box-hi { fill: #0e1e33; stroke: #38bdf8; stroke-width: 2; }
+      .title { font-family: "Georgia", serif; font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-family: "Segoe UI", sans-serif; font-size: 12.5px; fill: #94a3b8; }
+      .lbl { font-family: "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.1px; fill: #38bdf8; }
+      .lblg { fill: #34d399; } .lbla { fill: #fbbf24; }
+      .h { font-family: "Georgia", serif; font-size: 15.5px; font-weight: 700; fill: #f1f5f9; }
+      .s { font-family: "Segoe UI", sans-serif; font-size: 11px; fill: #94a3b8; }
+      .b { font-family: "Segoe UI", sans-serif; font-size: 12.5px; fill: #cbd5e1; }
+      .m { font-family: "Consolas", monospace; font-size: 11.5px; fill: #7dd3fc; }
+      .mg { font-family: "Consolas", monospace; font-size: 11.5px; fill: #6ee7b7; }
+      .ma { font-family: "Consolas", monospace; font-size: 11.5px; fill: #fcd34d; }
+      .arr { stroke: #38bdf8; stroke-width: 2.2; fill: none; marker-end: url(#ab1); }
+      .arrg { stroke: #34d399; stroke-width: 2.2; fill: none; marker-end: url(#ag1); }
+    </style>
+    <marker id="ab1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#38bdf8"/></marker>
+    <marker id="ag1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#34d399"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="460"/>
+  <text x="32" y="40" class="title">Techniques 1 &amp; 2 · Surgical Degree-m Boost + CP-SAT f-Factor &amp; GQ Ovoid/Spread Surgery</text>
+  <text x="32" y="62" class="sub">How we swept 4/4 girth-5 records (arXiv:2508.05562v2 T3) and exact finite-geometry girth-8 bounds without breaking girth</text>
+  <line x1="32" y1="76" x2="1168" y2="76" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Top Pipeline: Surgical Boost + CP-SAT f-factor -->
+  <rect x="32" y="96" width="260" height="156" class="box"/>
+  <text x="48" y="118" class="lbl">1. HIGH-GIRTH SEED G₀</text>
+  <text x="48" y="140" class="h">Known (r, g) or GQ(q,q)</text>
+  <text x="48" y="162" class="b">Start from a tight r-regular</text>
+  <text x="48" y="180" class="b">girth-g graph (or incidence</text>
+  <text x="48" y="198" class="b">graph GQ(3,3) / GQ(4,4))</text>
+  <text x="48" y="224" class="m">All distances ≥ g−1 locally</text>
+
+  <path d="M 292 174 L 328 174" class="arr"/>
+
+  <rect x="334" y="96" width="276" height="156" class="box-a"/>
+  <text x="350" y="118" class="lbl lbla">2. SURGICAL DEG-m BOOST</text>
+  <text x="350" y="140" class="h">Remote-Pair Edge Injection</text>
+  <text x="350" y="162" class="b">Pick k hub vertices (k ≥ 1) and</text>
+  <text x="350" y="180" class="b">add edges ONLY to vertices at</text>
+  <text x="350" y="198" class="b">graph distance dist(u,v) ≥ g−1:</text>
+  <text x="350" y="224" class="ma">Zero new cycles &lt; g created!</text>
+
+  <path d="M 610 174 L 646 174" class="arr"/>
+
+  <rect x="652" y="96" width="256" height="156" class="box-hi"/>
+  <text x="668" y="118" class="lbl">3. EXACT CP-SAT f-FACTOR</text>
+  <text x="668" y="140" class="h">Exact {r, m} Degree Repair</text>
+  <text x="668" y="162" class="b">Solve integer edge-selection</text>
+  <text x="668" y="180" class="b">over safe candidate edges:</text>
+  <text x="668" y="204" class="m">deg(v) ∈ {r, m}  ∀ v ∈ V</text>
+  <text x="668" y="224" class="m">n_r ≥ 1, n_m ≥ 1, girth = g</text>
+
+  <path d="M 908 174 L 944 174" class="arrg"/>
+
+  <rect x="950" y="96" width="218" height="156" class="box-g"/>
+  <text x="966" y="118" class="lbl lblg">4. RESULTING RECORDS</text>
+  <text x="966" y="142" class="mg">{9,12};5 ≤ 115 (−65v)</text>
+  <text x="966" y="166" class="mg">{10,11};5 ≤ 125 (−3v)</text>
+  <text x="966" y="190" class="mg">{8,9};5 ≤ 86 (−2v)</text>
+  <text x="966" y="214" class="mg">{11,12};5 ≤ 154 (−1v)</text>
+  <text x="966" y="238" class="s">4/4 clean sweep of Table 3</text>
+
+  <!-- Bottom Row: Finite Geometry Ovoid/Spread Surgery -->
+  <rect x="32" y="278" width="1136" height="154" class="box"/>
+  <text x="50" y="304" class="lbl lblg">TECHNIQUE 2 · EXACT FINITE-GEOMETRY GQ(q, q) OVOID / SPREAD &amp; THEOREM 4.2 MERGE</text>
+  <text x="50" y="330" class="b">• <tspan fill="#f8fafc" font-weight="700">GQ(4,4) 17-Ovoid ({5,10};8 ≤ 323, −1v):</tspan> GQ(4,4) is a 5-regular bipartite girth-8 graph on 170 vertices (85 points + 85 lines). Identifying a 17-vertex</text>
+  <text x="62" y="348" class="b">ovoid (pairwise distance ≥ 4) across two copies creates 17 deg-10 vertices and 306 deg-5 vertices: 2×170 − 17 = <tspan fill="#6ee7b7" font-weight="700">323</tspan> with exact girth 8.</text>
+  <text x="50" y="372" class="b">• <tspan fill="#f8fafc" font-weight="700">GQ(3,3) 10-Spread ({4,8};8 ≤ 150 [−1v] &amp; {4,12};8 ≤ 220 [−2v]):</tspan> Using the maximal 10-element spread on side-0 (vs 7 on side-1) in 80v GQ(3,3) gives</text>
+  <text x="62" y="390" class="m">k·80 − (k−1)·10 = 150 (k=2) and 220 (k=3) — strictly beating prior symmetric constructions!</text>
+  <text x="50" y="414" class="b">• <tspan fill="#fcd34d" font-weight="700">478× Collapse on {5,11};8 (236,342 → 494):</tspan> Merging 3 copies of GQ(4,4) along remote pairs + exact degree-11 repair cuts 235,848 vertices in one move.</text>
+</svg>
