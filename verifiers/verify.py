@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
 """Zero-dependency standalone Python verifier for all bi-regular cage .g6 certificates."""
-import os, re
+import os, re, sys
 from collections import Counter, deque
 
 def decode_g6(s):
     s = s.strip()
     if s.startswith(">>graph6<<"): s = s[10:]
-    b = [ord(c) - 63 for c in s]
-    n = b[0] if b[0] < 63 else ((b[1]<<12)|(b[2]<<6)|b[3])
-    idx = 1 if b[0] < 63 else 4
-    bits = [(x >> k) & 1 for x in b[idx:] for k in range(5, -1, -1)]
-    adj = [[] for _ in range(n)]; p = 0; m = 0
+    raw = s.encode("ascii")
+    b0 = raw[0] - 63
+    if b0 < 63:
+        n = b0; idx = 1
+    else:
+        n = ((raw[1] - 63) << 12) | ((raw[2] - 63) << 6) | (raw[3] - 63); idx = 4
+    adj = [[] for _ in range(n)]
+    m = 0
+    bit_pos = 0
     for j in range(1, n):
         for i in range(j):
-            if bits[p]: adj[i].append(j); adj[j].append(i); m += 1
-            p += 1
+            byte_val = raw[idx + (bit_pos >> 3 if False else bit_pos // 6)] - 63
+            if (byte_val >> (5 - (bit_pos % 6))) & 1:
+                adj[i].append(j); adj[j].append(i); m += 1
+            bit_pos += 1
     return n, m, adj
 
 def verify(path, r, mm, g):
@@ -32,20 +38,27 @@ def verify(path, r, mm, g):
         dist = [-1]*n; par = [-1]*n; dist[s] = 0; q = deque([s])
         while q:
             u = q.popleft()
-            if 2*dist[u] + 1 >= best: continue
+            du = dist[u]
+            if 2*du + 1 >= best: break
             for w in adj[u]:
-                if dist[w] == -1: dist[w] = dist[u]+1; par[w] = u; q.append(w)
-                elif par[u] != w: best = min(best, dist[u]+dist[w]+1)
+                if dist[w] == -1: dist[w] = du+1; par[w] = u; q.append(w)
+                elif par[u] != w:
+                    c = du + dist[w] + 1
+                    if c < best: best = c
     assert best == g, f"girth {best} != {g}"
     return n, m, dict(sorted(degs.items()))
 
-gdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "graphs")
-ok = 0
-for fn in sorted(os.listdir(gdir)):
-    mt = re.match(r"bireg_(\d+)_(\d+)_g(\d+)_n(\d+)_e(\d+)\.g6$", fn)
-    if not mt: continue
-    r, mm, g, n0, e0 = map(int, mt.groups())
-    n, m, degs = verify(os.path.join(gdir, fn), r, mm, g)
-    assert n == n0 and m == e0
-    ok += 1
-print(f"PYTHON_VERIFY PASS: {ok}/{ok} bireg_*.g6 certificates verified (exact n, exact {{r,m}}, simple, connected, exact girth)")
+if __name__ == "__main__":
+    max_n = int(sys.argv[1]) if len(sys.argv) > 1 else 100000
+    gdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "graphs")
+    ok = skipped = 0
+    for fn in sorted(os.listdir(gdir)):
+        mt = re.match(r"bireg_(\d+)_(\d+)_g(\d+)_n(\d+)_e(\d+)\.g6$", fn)
+        if not mt: continue
+        r, mm, g, n0, e0 = map(int, mt.groups())
+        if n0 > max_n:
+            skipped += 1; continue
+        n, m, degs = verify(os.path.join(gdir, fn), r, mm, g)
+        assert n == n0 and m == e0
+        ok += 1
+    print(f"PYTHON_VERIFY PASS: {ok}/{ok} bireg_*.g6 verified (skipped={skipped} with n>{max_n}; use verifiers/verify_bireg_c99 for all n<=16384 in <1s)")
